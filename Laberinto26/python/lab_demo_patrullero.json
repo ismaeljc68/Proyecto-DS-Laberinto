@@ -1,0 +1,19 @@
+﻿{
+    "forma": "poligono4",
+    "laberinto": [
+        {"tipo": "habitacion", "num": 1},
+        {"tipo": "habitacion", "num": 2},
+        {"tipo": "habitacion", "num": 3},
+        {"tipo": "habitacion", "num": 4}
+    ],
+    "puertas": [
+        [1, "Este", 2, "Oeste"],
+        [1, "Sur",  3, "Norte"],
+        [2, "Sur",  4, "Norte"],
+        [3, "Este", 4, "Oeste"]
+    ],
+    "bichos": [
+        {"modo": "Patrullero", "posicion": 1},
+        {"modo": "Agresivo",   "posicion": 4}
+    ]
+}

@@ -1,57 +1,66 @@
-import sys
-import threading
+﻿import sys
+import os
 import time
 
-# Permite importar desde el directorio actual
-import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from python_src.creacionales.builder import LaberintoBuilder, Director
-from python_src.creacionales.factorias import FactoriaJuego, FactoriaJuegoBombas
-from python_src.entes.personaje import Personaje
-from python_src.juego.juego import Juego
-from python_src.elementos.orientaciones import Norte, Sur, Este, Oeste
+from creacionales.builder import LaberintoBuilder, Director
+from patrones.visitor import VisitorAbrirPuertas, VisitorCerrarPuertas
+
 
 def main():
-    print("========================================")
-    print("Iniciando Juego")
-    print("========================================\n")
-    
-    factoria = FactoriaJuego()
-    
-    config = {
-        'habitaciones': [1, 2],
-        'puertas': [
-            (1, Sur(), 2, Norte()),
-        ],
-        'bichos': [
-            {'modo': 'agresivo', 'posicion': 2}
-        ]
-    }
-    
-    builder = LaberintoBuilder(factoria)
-    director = Director(builder)
-    director.procesar(config)
-    
-    juego = Juego()
-    personaje = Personaje("PythonHero")
-    juego.agregar_personaje(personaje)
-    
-    juego.lanzar_todos_los_bichos()
-    
-    print("\n[Mapa del Laberinto via Iterator/Template Method]")
+    base = os.path.dirname(os.path.abspath(__file__))
+
+  
+    #json_main = os.path.join(base, 'lab4Hab4bm2bichosTunel.json')   
+    json_main = os.path.join(base, 'lab_demo_patrullero.json')     # Strategy: Patrullero
+    #json_main = os.path.join(base, 'lab_demo_trampa_botiquin.json')# Hojas: Trampa + Botiquin
+    #json_main = os.path.join(base, 'lab_demo_zona_radiactiva.json')# Decorator: ZonaRadiactiva
+    #json_main = os.path.join(base, 'lab_puerta_bloqueada.json')    # State: PIN 1234
+    #json_main = os.path.join(base, 'lab_demo_inventario.json')     # Inventario + Comandos
+    #json_main = os.path.join(base, 'lab_demo_spawn.json')          # Prototype: Spawn
+
+
+    if not os.path.exists(json_main):
+        print(f"ERROR: no se encontro {json_main}")
+        sys.exit(1)
+
+    director = Director()
+    director.procesar(json_main)
+    juego = director.obtener_juego()
+    juego.agregar_personaje('Ismael')
+
+    print("[Visitor: Abrir Puertas]")
+    juego.laberinto.aceptar(VisitorAbrirPuertas())
+    print("[Visitor: Cerrar Puertas]")
+    juego.laberinto.aceptar(VisitorCerrarPuertas())
+    print("[Recorrido del Laberinto]")
     juego.laberinto.recorrer(lambda x: None)
-    
+
     if len(sys.argv) > 1 and sys.argv[1] == '--test':
-        print("\n[INICIANDO SIMULACIÓN DE TEST AUTOMATIZADO]")
-        time.sleep(2)
-        print("Moviendo al Sur (Habitación 2)...")
-        personaje.posicion.ir_al(Sur(), personaje)
-        # Dejamos que el bicho agresivo ataque
-        time.sleep(3)
-        print("Saliendo de la simulación de prueba.")
-        juego.muere_personaje()
+        print("\n[Modo test: OK]")
         return
+
+    if len(sys.argv) > 1 and sys.argv[1] == '--gui':
+        from gui.laberinto_gui import LaberintoGUI
+        director2 = Director()
+        director2.procesar(json_main)
+        j = director2.obtener_juego()
+        j.agregar_personaje('Pepe')
+        gui = LaberintoGUI(j)
+        gui.run()
+        return
+
+    print("\n[Lanzando bichos -- Ctrl+C para salir]")
+    juego.lanzar_todos_los_bichos()
+    try:
+        while not juego._fin.is_set():
+            juego._fin.wait(timeout=0.5)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        juego.terminar_todos_los_bichos()
+
 
 if __name__ == '__main__':
     main()

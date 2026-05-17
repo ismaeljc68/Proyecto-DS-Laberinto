@@ -1,17 +1,24 @@
-from python_src.entes.ente import Ente
+﻿from entes.ente import Ente
+from entes.inventario import Inventario
+
 
 class Personaje(Ente):
     def __init__(self, nombre):
         super().__init__()
         self.nombre = nombre
-        
+        self.inventario = Inventario()
+
+    def ir_a(self, una_or):
+        una_or.caminar(self)
+
     def buscar_enemigo(self):
-        # In this simplistic version, character doesn't auto-seek bugs
+        if self.juego:
+            return self.juego.buscar_bicho()
         return None
-        
+
     def muero(self):
         if self.juego:
             self.juego.muere_personaje()
-            
+
     def __str__(self):
-        return f"Personaje({self.nombre})"
+        return self.nombre

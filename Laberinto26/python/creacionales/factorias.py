@@ -1,6 +1,6 @@
-from python_src.elementos.contenedor import Habitacion
-from python_src.elementos.hojas import Pared, Puerta
-from python_src.elementos.decoradores import Bomba
+from elementos.contenedor import Habitacion
+from elementos.hojas import Pared, Puerta
+from elementos.decoradores import Bomba
 
 class ParedBomba(Pared):
     def entrar(self, alguien):

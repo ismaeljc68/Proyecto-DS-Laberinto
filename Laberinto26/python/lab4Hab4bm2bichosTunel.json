@@ -1,0 +1,50 @@
+﻿{
+    "forma": "poligono4",
+    "laberinto": [
+        {
+            "tipo": "habitacion",
+            "num": 1,
+            "hijos": [
+                {"tipo": "bomba"},
+                {"tipo": "tunel"},
+                {"tipo": "objeto_juego", "nombre": "Pocion de Salud"}
+            ]
+        },
+        {
+            "tipo": "habitacion",
+            "num": 2,
+            "hijos": [
+                {"tipo": "bomba"},
+                {"tipo": "trampa"},
+                {"tipo": "spawn", "modo": "Agresivo", "vidas": 30}
+            ]
+        },
+        {
+            "tipo": "habitacion",
+            "num": 3,
+            "hijos": [
+                {"tipo": "bomba"},
+                {"tipo": "botiquin"},
+                {"tipo": "armario", "num": 10}
+            ]
+        },
+        {
+            "tipo": "habitacion",
+            "num": 4,
+            "hijos": [
+                {"tipo": "bomba"},
+                {"tipo": "zona_radiactiva"}
+            ]
+        }
+    ],
+    "puertas": [
+        [1, "Sur", 2, "Norte"],
+        [2, "Sur", 3, "Norte"],
+        [3, "Sur", 4, "Norte"]
+    ],
+    "bichos": [
+        {"modo": "Agresivo", "posicion": 2},
+        {"modo": "Perezoso", "posicion": 4},
+        {"modo": "Patrullero", "posicion": 1}
+    ]
+}

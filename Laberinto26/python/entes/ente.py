@@ -3,7 +3,7 @@ class Ente:
         self.poder = 1
         self.vidas = 50
         self.posicion = None
-        self.juego = None # Reference to Mediator (Juego)
+        self.juego = None
         
     def atacar(self):
         enemigo = self.buscar_enemigo()

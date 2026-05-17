@@ -1,0 +1,18 @@
+﻿{
+    "forma": "poligono4",
+    "laberinto": [
+        {"tipo": "habitacion", "num": 1, "hijos": [
+            {"tipo": "objeto_juego", "nombre": "Pocion de Salud"},
+            {"tipo": "objeto_juego", "nombre": "Antidoto"}
+        ]},
+        {"tipo": "habitacion", "num": 2, "hijos": [{"tipo": "trampa"}]},
+        {"tipo": "habitacion", "num": 3, "hijos": [{"tipo": "zona_radiactiva"}]},
+        {"tipo": "habitacion", "num": 4, "hijos": [{"tipo": "botiquin"}]}
+    ],
+    "puertas": [
+        [1, "Sur", 2, "Norte"],
+        [2, "Sur", 3, "Norte"],
+        [3, "Sur", 4, "Norte"]
+    ],
+    "bichos": []
+}
